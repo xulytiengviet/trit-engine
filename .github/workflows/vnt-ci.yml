@@ -1,0 +1,19 @@
+name: VNT reference CI
+on:
+  push:
+    paths: ['vnt/**','docs/vnt/**','docs/index.html','.github/workflows/vnt-ci.yml']
+  pull_request:
+    paths: ['vnt/**','docs/vnt/**','docs/index.html','.github/workflows/vnt-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test vnt/test.mjs
+      - run: c++ -std=c++20 -O2 -Wall -Wextra -Werror vnt/native/test.cpp -o /tmp/vnt-test && /tmp/vnt-test

@@ -1,0 +1,9 @@
+import assert from "node:assert/strict";import * as c from "../docs/vnt/core.mjs";import {readFile} from "node:fs/promises";import {createHash} from "node:crypto";import vm from "node:vm";
+for(let i=0;i<27;i++)assert.equal(c.fromTrits(c.trits27(i)),i);
+for(let i=0;i<108;i++)assert.equal(c.fromCRT(...c.crt108(i)),i);
+for(let i=0;i<243;i++){let v=i,t=[];for(let j=0;j<5;j++){t.unshift(v%3-1);v=Math.floor(v/3)}assert.equal(c.pack5(t).bytes[0],i);assert.deepEqual([...c.unpack5(c.pack5(t).bytes,5)],t)}
+const bytes=Uint8Array.from({length:256},(_,i)=>i);assert.deepEqual(c.tritsToBytes(c.bytesToTrits(bytes)),bytes);
+for(const s of ["","Tôi yêu tiếng Việt. 🇻🇳","Toiy iwy tizb Vidf.","a\u0301\n\u0000"]){assert.equal(c.decodeSignal(c.parseWav(c.wav(c.encodeSignal(s)))),s);const t=c.bytesToTrits(new TextEncoder().encode(s)),p=c.pack5(t);assert.deepEqual(c.unpack5(p.bytes,p.count),t)}
+const f=c.frame(bytes);f[15]^=1;assert.throws(()=>c.unframe(f),/CRC/);assert.throws(()=>c.unpack5(Uint8Array.of(243),5));assert.throws(()=>c.unpack5(Uint8Array.of(0),1));assert.throws(()=>c.fromTrits([1,2,0]));assert.equal(c.crc32(new TextEncoder().encode("123456789")),0xcbf43926);assert.equal(c.dotTrit([-1,0,1],[2,9,7]),5);assert.deepEqual([...c.quantize([-2,0,2]).weights],[-1,0,1]);
+if(process.env.CVNSS_ORACLE){const b=await readFile(process.env.CVNSS_ORACLE);assert.equal(createHash("sha256").update(b).digest("hex"),c.ORACLE_SHA);const sandbox={};vm.runInNewContext(b.toString("utf8"),sandbox,{timeout:3000});const o=sandbox.CVNSSConverter;assert.equal(o.selfTest().ok,true);assert.equal(c.canonicalIR(o,"Tôi yêu tiếng Việt.").cvss,"Toiy iwy tizb Vidf.");console.log("oracle verified")}else console.log("SKIP proprietary oracle: set CVNSS_ORACLE");
+console.log("PASS: 27 symbols, 108 CRT states, 243 packs, 256 bytes, PCM/WAV, CRC, ternary dot");

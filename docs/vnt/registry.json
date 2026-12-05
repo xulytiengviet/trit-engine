@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "notes": "Registry references only; verify license, checkpoint, API and pinned commit before activating. No automatic downloads.",
+  "groups": {
+    "CVNSS4.0 nội bộ": [
+      {
+        "name": "B27",
+        "url": "https://github.com/xulytiengviet/B27",
+        "role": "codec/compression",
+        "status": "reference"
+      },
+      {
+        "name": "Tokenizer",
+        "url": "https://github.com/xulytiengviet/Tokenizer",
+        "role": "symbol-to-signal",
+        "status": "reference"
+      },
+      {
+        "name": "B27-G2P",
+        "url": "https://github.com/xulytiengviet/B27-G2P",
+        "role": "phoneme SDK",
+        "status": "reference"
+      },
+      {
+        "name": "Bila-G2P",
+        "url": "https://github.com/xulytiengviet/bila-g2p",
+        "role": "G2P",
+        "status": "reference"
+      },
+      {
+        "name": "Student",
+        "url": "https://github.com/xulytiengviet/Student",
+        "role": "normalization / tiny LM",
+        "status": "reference"
+      },
+      {
+        "name": "Bila-TTS",
+        "url": "https://github.com/xulytiengviet/Bila-TTS",
+        "role": "speech",
+        "status": "reference"
+      },
+      {
+        "name": "Rhythm",
+        "url": "https://github.com/xulytiengviet/Rhythm",
+        "role": "biosignal",
+        "status": "reference"
+      },
+      {
+        "name": "CVNSS4.0-CIR",
+        "url": "https://github.com/xulytiengviet/CVNSS4.0-CIR",
+        "role": "IR",
+        "status": "reference"
+      },
+      {
+        "name": "vi.llm.asm",
+        "url": "https://github.com/xulytiengviet/vi.llm.asm",
+        "role": "bare metal",
+        "status": "reference"
+      },
+      {
+        "name": "vLLM-ESP32-S3",
+        "url": "https://github.com/xulytiengviet/vLLM-ESP32-S3",
+        "role": "edge",
+        "status": "reference"
+      },
+      {
+        "name": "NHDL",
+        "url": "https://github.com/xulytiengviet/nhdl",
+        "role": "hardware",
+        "status": "reference"
+      },
+      {
+        "name": "HOMEAI",
+        "url": "https://github.com/xulytiengviet/homeai",
+        "role": "IoT",
+        "status": "reference"
+      },
+      {
+        "name": "BilaKey PC",
+        "url": "https://github.com/xulytiengviet/BilaKey_PC",
+        "role": "input",
+        "status": "reference"
+      },
+      {
+        "name": "Chữ không dấu",
+        "url": "https://github.com/xulytiengviet/chukhongdau",
+        "role": "normalization",
+        "status": "reference"
+      }
+    ],
+    "ASR / Speech tokenizer": [
+      {
+        "name": "Fun-ASR",
+        "url": "https://github.com/FunAudioLLM/Fun-ASR",
+        "role": "ASR baseline",
+        "status": "reference"
+      },
+      {
+        "name": "PaddleSpeech",
+        "url": "https://github.com/PaddlePaddle/PaddleSpeech",
+        "role": "ASR baseline",
+        "status": "reference"
+      },
+      {
+        "name": "Moonshine",
+        "url": "https://github.com/moonshine-ai/moonshine",
+        "role": "ASR baseline",
+        "status": "reference"
+      },
+      {
+        "name": "ViStreamASR",
+        "url": "https://github.com/nguyenvulebinh/ViStreamASR",
+        "role": "ASR baseline",
+        "status": "reference"
+      },
+      {
+        "name": "PhoWhisper",
+        "url": "https://github.com/VinAIResearch/PhoWhisper",
+        "role": "ASR baseline",
+        "status": "reference"
+      },
+      {
+        "name": "Ichigo-ASR",
+        "url": "https://github.com/janhq/WhisperSpeech",
+        "role": "ASR baseline",
+        "status": "reference"
+      },
+      {
+        "name": "Eliana benchmark",
+        "url": "https://github.com/nhathoang0110/vi-asr-bench",
+        "role": "ASR baseline",
+        "status": "reference"
+      },
+      {
+        "name": "Eliana-ASR",
+        "url": "https://huggingface.co/nhathoangdev/Eliana-ASR-1.0-vi",
+        "role": "ASR checkpoint candidate",
+        "status": "reference"
+      }
+    ],
+    "TTS / Omni": [
+      {
+        "name": "CosyVoice",
+        "url": "https://github.com/FunAudioLLM/CosyVoice",
+        "role": "TTS candidate",
+        "status": "reference"
+      },
+      {
+        "name": "OmniVoice",
+        "url": "https://github.com/k2-fsa/OmniVoice",
+        "role": "TTS candidate",
+        "status": "reference"
+      },
+      {
+        "name": "GPT-SoVITS",
+        "url": "https://github.com/RVC-Boss/GPT-SoVITS",
+        "role": "cloning reference; Vietnamese unverified",
+        "status": "reference"
+      },
+      {
+        "name": "Qwen3-Omni",
+        "url": "https://github.com/QwenLM/Qwen3-Omni",
+        "role": "speech input; verify Vietnamese output",
+        "status": "reference"
+      },
+      {
+        "name": "VieNeu-TTS",
+        "url": "https://github.com/pnnbao97/VieNeu-TTS",
+        "role": "TTS candidate",
+        "status": "reference"
+      },
+      {
+        "name": "V-TTS",
+        "url": "https://github.com/tronghieuit/v-tts",
+        "role": "TTS candidate",
+        "status": "reference"
+      },
+      {
+        "name": "KorvaTTS",
+        "url": "https://huggingface.co/dogenthq/KorvaTTS",
+        "role": "on-device TTS candidate",
+        "status": "reference"
+      },
+      {
+        "name": "Orbiq / Drama-3",
+        "url": "https://github.com/xulytiengviet/trit-engine",
+        "role": "existing C++/CUDA TTS; weights separate",
+        "status": "upstream"
+      }
+    ],
+    "NLP / OCR / LLM": [
+      {
+        "name": "underthesea",
+        "url": "https://github.com/undertheseanlp/underthesea",
+        "role": "frontend or teacher",
+        "status": "reference"
+      },
+      {
+        "name": "VnCoreNLP",
+        "url": "https://github.com/vncorenlp/VnCoreNLP",
+        "role": "frontend or teacher",
+        "status": "reference"
+      },
+      {
+        "name": "pyvi",
+        "url": "https://github.com/trungtv/pyvi",
+        "role": "frontend or teacher",
+        "status": "reference"
+      },
+      {
+        "name": "vn.vitk",
+        "url": "https://github.com/phuonglh/vn.vitk",
+        "role": "frontend or teacher",
+        "status": "reference"
+      },
+      {
+        "name": "LangSegment",
+        "url": "https://github.com/ishine/LangSegment",
+        "role": "frontend or teacher",
+        "status": "reference"
+      },
+      {
+        "name": "goruut",
+        "url": "https://github.com/neurlang/goruut",
+        "role": "frontend or teacher",
+        "status": "reference"
+      },
+      {
+        "name": "GPTViet",
+        "url": "https://github.com/VietnamAIHub/GPTViet",
+        "role": "frontend or teacher",
+        "status": "reference"
+      },
+      {
+        "name": "ViSoNorm",
+        "url": "https://pypi.org/project/visonorm/",
+        "role": "frontend or teacher",
+        "status": "reference"
+      },
+      {
+        "name": "PHOCR",
+        "url": "https://pypi.org/project/phocr/",
+        "role": "frontend or teacher",
+        "status": "reference"
+      },
+      {
+        "name": "viparse",
+        "url": "https://pypi.org/project/viparse/",
+        "role": "frontend or teacher",
+        "status": "reference"
+      },
+      {
+        "name": "PhoGPT",
+        "url": "https://huggingface.co/vinai/PhoGPT-4B-Chat",
+        "role": "frontend or teacher",
+        "status": "reference"
+      }
+    ],
+    "Corpus & benchmark": [
+      {
+        "name": "GigaSpeech 2",
+        "url": "https://huggingface.co/datasets/speechcolab/gigaspeech2",
+        "role": "data candidate; audit consent, split, license",
+        "status": "reference"
+      },
+      {
+        "name": "Common Voice",
+        "url": "https://commonvoice.mozilla.org/",
+        "role": "data candidate; audit consent, split, license",
+        "status": "reference"
+      },
+      {
+        "name": "Bud500",
+        "url": "https://github.com/quocanh34/Bud500",
+        "role": "data candidate; audit consent, split, license",
+        "status": "reference"
+      },
+      {
+        "name": "VietSpeech",
+        "url": "https://github.com/NhutP/VietSpeech",
+        "role": "data candidate; audit consent, split, license",
+        "status": "reference"
+      },
+      {
+        "name": "VIVOS",
+        "url": "https://ailab.hcmus.edu.vn/vivos",
+        "role": "data candidate; audit consent, split, license",
+        "status": "reference"
+      },
+      {
+        "name": "UD VTB",
+        "url": "https://github.com/UniversalDependencies/UD_Vietnamese-VTB",
+        "role": "data candidate; audit consent, split, license",
+        "status": "reference"
+      },
+      {
+        "name": "BKTreeBank",
+        "url": "https://github.com/UniversalDependencies/UD_Vietnamese-BKTreebank",
+        "role": "data candidate; audit consent, split, license",
+        "status": "reference"
+      }
+    ]
+  }
+}

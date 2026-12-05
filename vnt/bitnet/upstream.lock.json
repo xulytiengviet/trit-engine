@@ -13,6 +13,10 @@
   },
   "gpu": {
     "model_repo": "microsoft/bitnet-b1.58-2B-4T-bf16",
-    "status": "separate upstream W2A8 checkpoint path; not GGUF GPU offload"
+    "status": "official GPU process adapter; hardware/model not tested",
+    "files": [
+      "model_state_fp16.pt",
+      "model_state_int2.pt"
+    ]
   }
 }

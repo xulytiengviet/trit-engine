@@ -46,3 +46,10 @@ python -m unittest discover -s vnt/bitnet -p "test_*.py"
 node --test vnt/bitnet.test.mjs
 ```
 Record upstream/model revision, file SHA256, compiler/CPU ISA, RAM, prefill and decode tokens/s, p50/p95, and energy measurement method. Microsoft numbers are reported upstream, not VNT measurements. Mandatory real model loading/generation and language evaluation before compatibility certification. See the manually dispatched BitNet smoke workflow (CPU only, downloads official weights).
+
+### GPU launcher (after upstream conversion and CUDA extension build)
+```sh
+python vnt/bitnet/backend.py gpu-test
+python vnt/bitnet/backend.py gpu-infer external/BitNet/gpu/checkpoints --chat
+```
+The launcher delegates to the pinned official gpu/generate.py with its own tokenizer and checkpoint pair. It runs interactively and does not pretend to use GGUF GPU offload. GPU requires compatible NVIDIA hardware, PyTorch CUDA and compiled BitNet kernels. No automatic CPU fallback. The reference CI tests only the command/checkpoint contract, not actual GPU execution.

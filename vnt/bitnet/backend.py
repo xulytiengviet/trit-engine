@@ -94,16 +94,30 @@ def verify_checkout(root):
     if dirty: print("WARNING: tracked upstream changes:\n"+dirty,file=sys.stderr)
 def checkout(root):
     if root.exists(): verify_checkout(root);return
+    root.parent.mkdir(parents=True,exist_ok=True)
     run(["git","clone","--no-checkout",LOCK["upstream"],root])
     run(["git","checkout","--detach",LOCK["commit"]],root)
     run(["git","submodule","update","--init","--recursive"],root)
     verify_checkout(root)
+
+def gpu_command(root, checkpoint_dir, chat=False, sampling=False):
+    """Return official upstream GPU command, separate from I2_S GGUF."""
+    gpu=root/"gpu"
+    if not gpu.is_dir() or not (gpu/"generate.py").is_file(): raise ValueError("GPU upstream not present")
+    if not (gpu/"tokenizer.model").is_file(): raise ValueError("missing upstream GPU tokenizer.model")
+    ck=checkpoint_dir.resolve()
+    for name in ("model_state_fp16.pt","model_state_int2.pt"):
+        p=ck/name
+        if not p.is_file() or p.stat().st_size==0: raise ValueError("missing converted GPU checkpoint: "+name)
+    return [sys.executable,"generate.py",str(ck),"--interactive",*(["--chat_format"] if chat else []),*(["--sampling"] if sampling else [])]
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",type=pathlib.Path,default=HERE.parent.parent/"external"/"BitNet")
     s=p.add_subparsers(dest="op",required=True)
     s.add_parser("checkout")
+    s.add_parser("gpu-test")
+    a=s.add_parser("gpu-infer");a.add_argument("checkpoint_dir",type=pathlib.Path);a.add_argument("--chat",action="store_true");a.add_argument("--sampling",action="store_true")
     a=s.add_parser("inspect");a.add_argument("model",type=pathlib.Path)
     a=s.add_parser("prepare");a.add_argument("model_dir",type=pathlib.Path)
     for op in ("infer","serve","bench"):
@@ -118,6 +132,10 @@ def main():
     if a.op=="inspect": print(json.dumps(inspect_model(a.model),indent=2));return
     if a.op=="checkout": checkout(root);return
     verify_checkout(root)
+    if a.op=="gpu-test":
+        run([sys.executable,"test.py"],root/"gpu");return
+    if a.op=="gpu-infer":
+        run(gpu_command(root,a.checkpoint_dir,a.chat,a.sampling),root/"gpu");return
     if a.op=="prepare":
         directory=a.model_dir.resolve()
         if not directory.is_dir(): raise ValueError("download model directory first")

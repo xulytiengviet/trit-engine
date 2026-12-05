@@ -1,5 +1,5 @@
 import pathlib, struct, tempfile, unittest
-from backend import inspect_model, LOCK
+from backend import inspect_model, LOCK, gpu_command
 
 def u32(x): return struct.pack("<I",x)
 def u64(x): return struct.pack("<Q",x)
@@ -27,4 +27,14 @@ class Preflight(unittest.TestCase):
         with self.assertRaises(ValueError):self.check(fixture()[:30])
     def test_json_not_gguf(self):
         with self.assertRaises(ValueError):self.check(b'{"trits":[-1,0,1]}')
+class GPUProfile(unittest.TestCase):
+    def test_checkpoint_separation(self):
+        with tempfile.TemporaryDirectory() as d:
+            r=pathlib.Path(d);g=r/"gpu";g.mkdir();(g/"generate.py").touch();(g/"tokenizer.model").touch()
+            c=r/"checkpoints";c.mkdir()
+            (c/"model.gguf").write_bytes(b"GGUF")
+            with self.assertRaisesRegex(ValueError,"missing converted GPU checkpoint"):gpu_command(r,c)
+            for name in ("model_state_fp16.pt","model_state_int2.pt"):(c/name).write_bytes(b"fixture")
+            cmd=gpu_command(r,c,True,True)
+            self.assertEqual(cmd[1:],["generate.py",str(c.resolve()),"--interactive","--chat_format","--sampling"])
 if __name__=="__main__":unittest.main()

@@ -1,0 +1,18 @@
+{
+  "schema": "vnt-bitnet-lock/1",
+  "upstream": "https://github.com/microsoft/BitNet.git",
+  "commit": "0b341e582afbf9e1011f24744b554c96a3477eb5",
+  "llama_cpp_commit": "390c307752ab78fd8189f359d6954c9ba1be74af",
+  "license": "MIT",
+  "cpu": {
+    "architecture": "bitnet-b1.58",
+    "ggml_tensor_type_i2_s": 36,
+    "model_repo": "microsoft/BitNet-b1.58-2B-4T-gguf",
+    "model_filename": "ggml-model-i2_s.gguf",
+    "server_script": "run_inference_server.py"
+  },
+  "gpu": {
+    "model_repo": "microsoft/bitnet-b1.58-2B-4T-bf16",
+    "status": "separate upstream W2A8 checkpoint path; not GGUF GPU offload"
+  }
+}

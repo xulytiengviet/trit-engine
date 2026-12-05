@@ -299,6 +299,26 @@
         "role": "data candidate; audit consent, split, license",
         "status": "reference"
       }
+    ],
+    "BitNet / Microsoft": [
+      {
+        "name": "Microsoft BitNet",
+        "url": "https://github.com/microsoft/BitNet",
+        "role": "Pinned optional CPU I2_S backend / official GPU W2A8 separate path",
+        "status": "adapter + preflight; real model test required"
+      },
+      {
+        "name": "VibeASR.cpp",
+        "url": "https://github.com/microsoft/VibeASR.cpp",
+        "role": "I8_S audio encoder + I2_S decoder; ASR candidate",
+        "status": "reference"
+      },
+      {
+        "name": "BitNet embedding 270M",
+        "url": "https://huggingface.co/microsoft/BitNet-embedding-270M",
+        "role": "Retrieval / alignment candidate (x86 I2_S)",
+        "status": "reference"
+      }
     ]
   }
 }

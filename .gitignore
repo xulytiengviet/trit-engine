@@ -43,3 +43,7 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+/external/
+__pycache__/
+*.gguf

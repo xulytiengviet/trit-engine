@@ -1,4 +1,4 @@
-# VNT-NSP — research preview v0.1
+# VNT-NSP — research preview v0.2
 Vietnamese Native Ternary Neural Signal Processing / Xử lý tín hiệu neural tam phân nguyên bản cho tiếng Việt. Additive research modules: upstream Orbiq C++20/CUDA is unchanged and retains Apache-2.0. No model weights redistributed.
 
 ## Run
@@ -28,3 +28,6 @@ node vnt/cli.mjs asr /path/converter.js 8001 local-model input.wav
 node --test vnt/test.mjs vnt/bridge.test.mjs
 ```
 Speech endpoints are CQN bridges, not native CVNSS neural heads. The HTTP test uses a mock loopback provider, not actual model weights. Exported QAT JSON can be loaded into docs/vnt/neural.mjs inferQAT(model, samples); eight samples normalized by 12000. The experimental classifier is not plugged into the strict reference decoder, and it does not correct packet corruption.
+
+## Microsoft BitNet backend
+[Compatibility profile and real CPU smoke](bitnet/README.md). Pinned upstream CPU I2_S path; official GPU W2A8 is separate. VNT transport and synthetic QAT are not BitNet weight formats. Live model inference required before compatibility certification.

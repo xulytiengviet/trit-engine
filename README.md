@@ -185,3 +185,5 @@ Model weights are not part of this repository. Drama-3 and the quantized [`drama
 ## VNT-NSP research extension
 
 [CVNSS4.0 / Base27 / CRT108 / ternary signal research](./vnt/README.md) · [Studio source](./docs/index.html). Additive preview; original Orbiq functionality remains unchanged. Native ternary speech training is not yet implemented.
+
+[Microsoft BitNet integration v0.2](vnt/bitnet/README.md): pinned upstream I2_S CPU backend, GGUF header checks, local CVNSS bridge, optional real model smoke; no certification yet.

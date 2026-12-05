@@ -1,0 +1,32 @@
+name: BitNet upstream real CPU smoke
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y clang-18
+      - run: |
+          echo "CC=clang-18" >> "$GITHUB_ENV"
+          echo "CXX=clang++-18" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/bitnet-tools"
+          ln -s "$(command -v clang-18)" "$RUNNER_TEMP/bitnet-tools/clang"
+          ln -s "$(command -v clang++-18)" "$RUNNER_TEMP/bitnet-tools/clang++"
+          echo "$RUNNER_TEMP/bitnet-tools" >> "$GITHUB_PATH"
+      - run: python vnt/bitnet/backend.py checkout
+      - run: python -m pip install -r external/BitNet/requirements.txt huggingface_hub
+      - run: hf download microsoft/BitNet-b1.58-2B-4T-gguf --local-dir external/BitNet/models/BitNet-b1.58-2B-4T
+      - run: python vnt/bitnet/backend.py prepare external/BitNet/models/BitNet-b1.58-2B-4T
+      - run: |
+          MODEL=external/BitNet/models/BitNet-b1.58-2B-4T/ggml-model-i2_s.gguf
+          sha256sum "$MODEL"
+          python vnt/bitnet/backend.py inspect "$MODEL"
+          python vnt/bitnet/backend.py infer "$MODEL" --threads 2 --ctx 1024 --tokens 16 --prompt "Xin chào. Hãy giới thiệu về tiếng Việt." < /dev/null
+          python vnt/bitnet/backend.py bench "$MODEL" --threads 2 --prompt-tokens 32 --tokens 16

@@ -17,3 +17,14 @@ Registry at docs/vnt/registry.json contains ecosystem and outside candidates fro
 
 ## Acceptance
 Exhaustive 27/108/243/256 transport checks; CRC rejection; compare native kernel to reference; speaker-disjoint ASR CER/WER; TTS MOS, tone error, TTFA p50/p95 and RTF with hardware; matched FP32 vs ternary vs ring ablations. Real ASR/TTS, CUDA trit kernels, live channel synchronization, independent corpus and edge benchmarks remain unimplemented. No stable or SOTA claim.
+
+## Local integration bridges
+Use a trusted checkout of B27-G2P (pin the reviewed commit in production). The bridge directly calls its JS phoneme API; unresolved codes stay explicit. For Orbiq, start orbiq-server per upstream README, with local model weights. For ASR, start a separately installed OpenAI-compatible transcription server on loopback, e.g. a supported Fun-ASR or PhoWhisper deployment; not all checkpoints expose that protocol without an adapter. No API keys or remote hosts are accepted here.
+```sh
+node vnt/cli.mjs ir /path/converter.js cqn "Tôi yêu tiếng Việt."
+node vnt/cli.mjs g2p /path/converter.js ../B27-G2P "Tôi yêu tiếng Việt."
+node vnt/cli.mjs tts /path/converter.js 8080 output.wav "Tôi yêu tiếng Việt."
+node vnt/cli.mjs asr /path/converter.js 8001 local-model input.wav
+node --test vnt/test.mjs vnt/bridge.test.mjs
+```
+Speech endpoints are CQN bridges, not native CVNSS neural heads. The HTTP test uses a mock loopback provider, not actual model weights. Exported QAT JSON can be loaded into docs/vnt/neural.mjs inferQAT(model, samples); eight samples normalized by 12000. The experimental classifier is not plugged into the strict reference decoder, and it does not correct packet corruption.

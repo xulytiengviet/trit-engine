@@ -180,3 +180,8 @@ ctest --test-dir build --output-on-failure -j1
 The engine source code is licensed under [Apache 2.0](./LICENSE).
 
 Model weights are not part of this repository. Drama-3 and the quantized [`drama-3-OMOE`](https://huggingface.co/OrbiqProject/drama-3-OMOE) files are distributed under the Fish Audio Research License; check its terms before commercial use.
+
+
+## VNT-NSP research extension
+
+[CVNSS4.0 / Base27 / CRT108 / ternary signal research](./vnt/README.md) · [Studio source](./docs/index.html). Additive preview; original Orbiq functionality remains unchanged. Native ternary speech training is not yet implemented.

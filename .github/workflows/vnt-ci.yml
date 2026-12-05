@@ -15,5 +15,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test vnt/test.mjs
+      - run: node --test vnt/test.mjs vnt/bridge.test.mjs
       - run: c++ -std=c++20 -O2 -Wall -Wextra -Werror vnt/native/test.cpp -o /tmp/vnt-test && /tmp/vnt-test
